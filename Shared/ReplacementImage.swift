@@ -124,10 +124,9 @@ struct ReplacementImage {
         var options: [CIImageRepresentationOption: Any] = [
             CIImageRepresentationOption(rawValue: kCGImageDestinationLossyCompressionQuality as String): Self.quality,
         ]
-        if #available(iOS 18.0, *),
-           let gainMap = CIImage(contentsOf: fileURL, options: [
-               .auxiliaryHDRGainMap: true, .applyOrientationProperty: true,
-           ]) {
+        if let gainMap = CIImage(contentsOf: fileURL, options: [
+            .auxiliaryHDRGainMap: true, .applyOrientationProperty: true,
+        ]) {
             // Carries an HDR photo's extra brightness across the re-render.
             options[.hdrGainMapImage] = gainMap
         }

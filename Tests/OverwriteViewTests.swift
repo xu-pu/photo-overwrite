@@ -25,7 +25,8 @@ final class OverwriteViewTests: XCTestCase {
             for (comparing, peeking) in [(false, false), (false, true), (true, false)] {
                 let model = OverwriteModel()
                 model.currentImage = current
-                let window = UIWindow(frame: CGRect(origin: .zero, size: size))
+                let window = UIWindow()
+                window.frame = CGRect(origin: .zero, size: size)
                 let host = UIHostingController(
                     rootView: OverwriteView(model: model, isComparing: comparing, isPeeking: peeking))
                 window.rootViewController = host

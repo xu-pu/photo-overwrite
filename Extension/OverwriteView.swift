@@ -16,15 +16,6 @@ struct OverwriteView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if !Self.compareSitsInPhotosBar {
-                HStack {
-                    Spacer()
-                    compareButton
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, 4)
-            }
-
             canvas
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
@@ -40,13 +31,11 @@ struct OverwriteView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.editorBackground.ignoresSafeArea())
         .overlay(alignment: .topTrailing) {
-            if Self.compareSitsInPhotosBar {
-                // Photos' bar floats above this view and lets touches through,
-                // so the button can sit in it, just left of Done.
-                compareButton
-                    .padding(.trailing, 16 + 44 + 12)
-                    .offset(y: -(32 + 22))
-            }
+            // Photos' Cancel / Done bar floats above this view and lets
+            // touches through, so the button can sit in it, just left of Done.
+            compareButton
+                .padding(.trailing, 16 + 44 + 12)
+                .offset(y: -(32 + 22))
         }
         .onChange(of: canCompare) { _, available in
             if !available { isComparing = false }
@@ -54,13 +43,6 @@ struct OverwriteView: View {
     }
 
     // MARK: Compare
-
-    /// From iOS 26 Photos draws its Cancel / Done bar as floating glass
-    /// buttons; before that it is a solid bar, and the button gets its own row.
-    private static var compareSitsInPhotosBar: Bool {
-        if #available(iOS 26.0, *) { return true }
-        return false
-    }
 
     private var compareButton: some View {
         Button {
@@ -365,19 +347,8 @@ extension UIColor {
 }
 
 extension View {
-    /// Liquid Glass where the system has it, the older blur material elsewhere.
-    @ViewBuilder
+    /// The floating glass of the system's own bars and buttons.
     func floatingGlass(in shape: some Shape, tint: Color? = nil) -> some View {
-        if #available(iOS 26.0, *) {
-            glassEffect(.regular.tint(tint).interactive(), in: shape)
-        } else {
-            background {
-                if let tint {
-                    shape.fill(tint)
-                } else {
-                    shape.fill(.regularMaterial)
-                }
-            }
-        }
+        glassEffect(.regular.tint(tint).interactive(), in: shape)
     }
 }

@@ -136,7 +136,6 @@ final class ReplacementImageTests: XCTestCase {
     }
 
     func testRenderKeepsHDRGainMap() throws {
-        guard #available(iOS 18.0, *) else { throw XCTSkip("Gain maps need iOS 18") }
         // Build a small HDR photo, rotated by tag: a base image plus a far
         // brighter version, which Core Image stores as a gain map.
         let frame = CGRect(x: 0, y: 0, width: 300, height: 200)
@@ -234,8 +233,7 @@ final class ReplacementImageTests: XCTestCase {
     private func hasGainMap(_ url: URL) -> Bool {
         guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return false }
         // Apple's own gain maps and the newer ISO standard ones both count.
-        var types = [kCGImageAuxiliaryDataTypeHDRGainMap]
-        if #available(iOS 18.0, *) { types.append(kCGImageAuxiliaryDataTypeISOGainMap) }
+        let types = [kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap]
         return types.contains { CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, 0, $0) != nil }
     }
 }

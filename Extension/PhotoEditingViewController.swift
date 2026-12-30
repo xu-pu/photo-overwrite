@@ -48,6 +48,12 @@ final class PhotoEditingViewController: UIViewController, PHContentEditingContro
 
     func finishContentEditing(completionHandler: @escaping (PHContentEditingOutput?) -> Void) {
         guard let input, let replacement = model.replacement else {
+            // Done with nothing chosen. Photos offers no way to disable its
+            // Done button or to leave quietly: holding the answer back locks
+            // the screen behind a spinner, and cancelling the request leaves
+            // a blank one. Answering "no result" makes Photos show its own
+            // save error and go back to the editor with the photo untouched,
+            // which beats saving a pointless edit.
             log.info("Done tapped with no replacement chosen")
             completionHandler(nil)
             return

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		13AC7B30B3EEA5FB671E02F9 /* OverwriteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7538E29683619603BFFF17D0 /* OverwriteModel.swift */; };
+		3A027316CD2F19AC141682BF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 741F2FAC98834F82095F1587 /* Assets.xcassets */; };
 		49ED2AA98C5F7457342F5AFD /* OverwriteExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1F4B411C55BCECC8AAF56A5 /* OverwriteExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		51C63775B675197484C793E1 /* ReplacementImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */; };
 		5B3F638E646E0D73CF2166DB /* InstructionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FDEA632862E284E74CFAE28 /* InstructionsView.swift */; };
@@ -16,6 +17,7 @@
 		77B1BBAE423DE308740BEE59 /* ReplacementImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */; };
 		7804C493E209775424E5FFC4 /* OverwriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC30982D355D7E6CC35136C /* OverwriteView.swift */; };
 		83F5B5F6318C17897CF51D59 /* OverwriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC30982D355D7E6CC35136C /* OverwriteView.swift */; };
+		9C9FA9C85DF087526635E743 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 741F2FAC98834F82095F1587 /* Assets.xcassets */; };
 		A4308A71BA930B02187B697A /* OverwriteViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B68B6BE2B8D211DBCF57D3 /* OverwriteViewTests.swift */; };
 		B0F260A1486CEF9F5EA32EAF /* PhotoEditingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C1339CAE4B8D1AAF7E670C /* PhotoEditingViewController.swift */; };
 		F2B6A1EEE06EAC918819B550 /* OverwriteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7538E29683619603BFFF17D0 /* OverwriteModel.swift */; };
@@ -52,6 +54,7 @@
 		0FDEA632862E284E74CFAE28 /* InstructionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstructionsView.swift; sourceTree = "<group>"; };
 		4AC30982D355D7E6CC35136C /* OverwriteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverwriteView.swift; sourceTree = "<group>"; };
 		646D2B13E60CF649B1E05A47 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		741F2FAC98834F82095F1587 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7538E29683619603BFFF17D0 /* OverwriteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverwriteModel.swift; sourceTree = "<group>"; };
 		84AB102B57E86BBF524D8182 /* ReplacementImageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplacementImageTests.swift; sourceTree = "<group>"; };
 		90B68B6BE2B8D211DBCF57D3 /* OverwriteViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverwriteViewTests.swift; sourceTree = "<group>"; };
@@ -66,6 +69,7 @@
 		25F2E58F876E8A44015D7B19 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				741F2FAC98834F82095F1587 /* Assets.xcassets */,
 				646D2B13E60CF649B1E05A47 /* Info.plist */,
 				0FDEA632862E284E74CFAE28 /* InstructionsView.swift */,
 				E1DF647D1ACF587D301DFB53 /* PhotoOverwriteApp.swift */,
@@ -130,6 +134,7 @@
 			buildConfigurationList = DB1032014E2A9FECEFD8CB30 /* Build configuration list for PBXNativeTarget "OverwriteExtension" */;
 			buildPhases = (
 				0E95F61E1CDEF020E7C2F688 /* Sources */,
+				A53F74F8BE0E4DBFC54D4556 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -147,6 +152,7 @@
 			buildConfigurationList = 118F2A346785BDD682C16C2B /* Build configuration list for PBXNativeTarget "PhotoOverwrite" */;
 			buildPhases = (
 				34F4E6DC3BBE0144533E66C3 /* Sources */,
+				565825FF9B9A6010E7DF84DC /* Resources */,
 				D5C9C21E4AB2E85AB6393B70 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -221,6 +227,25 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		565825FF9B9A6010E7DF84DC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9C9FA9C85DF087526635E743 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A53F74F8BE0E4DBFC54D4556 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3A027316CD2F19AC141682BF /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		0E95F61E1CDEF020E7C2F688 /* Sources */ = {
@@ -316,7 +341,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -332,6 +357,7 @@
 		39FEE79FDEF1D13AA8B16061 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = Extension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -448,7 +474,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -482,6 +508,7 @@
 		F590A4A8ED18ECC87A2E20D6 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = Extension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

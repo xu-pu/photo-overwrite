@@ -1,59 +1,97 @@
 import SwiftUI
 
 /// The whole app: Photo Overwrite does its work inside Photos, so opening the
-/// app only explains how to get there.
+/// app only explains how to get there. Laid out like a system welcome screen.
 struct InstructionsView: View {
     @Environment(\.openURL) private var openURL
 
-    private let steps: [(symbol: String, text: String)] = [
-        ("photo", "Open a photo in Photos and tap Edit."),
-        ("ellipsis.circle", "Tap the ••• button, then choose Overwrite. The first time, tap More and turn Overwrite on."),
-        ("square.and.arrow.down.on.square", "Pick the image to put in its place: from your library, from Files, or pasted from the clipboard."),
-        ("checkmark.circle", "Tap Done. The photo now shows the new image."),
-        ("arrow.uturn.backward.circle", "To undo, open the photo, tap Edit, then Revert. Photos always keeps the original."),
-    ]
+    private struct Step: Identifiable {
+        let id: Int
+        let symbol: String
+        let title: LocalizedStringKey
+        let detail: LocalizedStringKey
+    }
+
+    private var steps: [Step] {
+        [
+            Step(id: 1, symbol: "slider.horizontal.3",
+                 title: "Edit a photo",
+                 detail: "In Photos, open the photo you want to replace and tap Edit."),
+            Step(id: 2, symbol: "ellipsis.circle",
+                 title: "Choose Photo Overwrite",
+                 detail: "Tap the ••• button, then Extensions, then Photo Overwrite."),
+            Step(id: 3, symbol: "photo.badge.plus",
+                 title: "Pick the new image",
+                 detail: "Take it from your library, from Files or from the clipboard, then tap Done."),
+            Step(id: 4, symbol: "arrow.uturn.backward.circle",
+                 title: "Revert anytime",
+                 detail: "Photos keeps the original. To get it back, open the photo, tap Edit, then Revert."),
+        ]
+    }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
-                VStack(alignment: .leading, spacing: 8) {
+            VStack(spacing: 36) {
+                VStack(spacing: 10) {
                     Text("Photo Overwrite")
                         .font(.largeTitle.bold())
-                    Text("Replace any photo with another image, right inside Photos. The swap is saved as an edit, so you can always revert it.")
+                        .multilineTextAlignment(.center)
+                    Text("Replace any photo with another image, right inside Photos.")
                         .font(.body)
                         .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
                 }
+                .padding(.top, 44)
 
-                VStack(alignment: .leading, spacing: 20) {
-                    ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
-                        HStack(alignment: .firstTextBaseline, spacing: 14) {
+                VStack(alignment: .leading, spacing: 26) {
+                    ForEach(steps) { step in
+                        HStack(alignment: .top, spacing: 16) {
                             Image(systemName: step.symbol)
-                                .font(.title3)
+                                .font(.system(size: 30, weight: .regular))
                                 .foregroundStyle(.tint)
-                                .frame(width: 30)
+                                .frame(width: 44)
                                 .accessibilityHidden(true)
-                            Text(step.text)
-                                .accessibilityLabel("Step \(index + 1). \(step.text)")
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(step.title)
+                                    .font(.headline)
+                                Text(step.detail)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
+                        .accessibilityElement(children: .combine)
                     }
                 }
 
-                Button {
-                    if let url = URL(string: "photos-redirect://") { openURL(url) }
-                } label: {
-                    Text("Open Photos")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-
-                Text("Photo Overwrite needs no permissions. It only sees the photo you're editing and the image you pick.")
+                Text("Photo Overwrite needs no permissions. It only sees the photo you're editing and the image you choose.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
-            .padding(24)
-            .frame(maxWidth: 560, alignment: .leading)
+            .padding(.horizontal, 32)
+            .padding(.bottom, 24)
+            .frame(maxWidth: 520)
             .frame(maxWidth: .infinity)
         }
+        .safeAreaInset(edge: .bottom) {
+            openPhotosButton
+                .padding(.horizontal, 32)
+                .padding(.vertical, 12)
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity)
+        }
+    }
+
+    private var openPhotosButton: some View {
+        Button {
+            if let url = URL(string: "photos-redirect://") { openURL(url) }
+        } label: {
+            Text("Open Photos")
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+        }
+        .buttonStyle(.glassProminent)
+        .controlSize(.large)
     }
 }
