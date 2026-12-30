@@ -16,8 +16,7 @@ final class PhotoEditingViewController: UIViewController, PHContentEditingContro
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .black
-        overrideUserInterfaceStyle = .dark
+        view.backgroundColor = .editorBackground
 
         model.onChooseFromLibrary = { [weak self] in self?.presentLibraryPicker() }
         model.onChooseFromFiles = { [weak self] in self?.presentFilePicker() }
@@ -59,7 +58,10 @@ final class PhotoEditingViewController: UIViewController, PHContentEditingContro
             do {
                 let supported = output.supportedRenderedContentTypes
                 let plan = replacement.plan(supportedTypes: supported)
-                let destination = try output.renderedContentURL(for: plan.type)
+                // Photos' original, always-available location takes JPEG.
+                let destination = supported.contains(plan.type)
+                    ? try output.renderedContentURL(for: plan.type)
+                    : output.renderedContentURL
                 try replacement.write(to: destination, plan: plan)
                 output.adjustmentData = try Self.adjustmentData(for: replacement, source: source)
                 log.info("Wrote replacement, plan \(String(describing: plan), privacy: .public), supported \(supported.map(\.identifier).joined(separator: ","), privacy: .public)")

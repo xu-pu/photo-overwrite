@@ -69,6 +69,7 @@ targets:
     sources:
       - Tests
       - Shared
+      - Extension
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.puxu.photooverwrite.tests

@@ -55,6 +55,14 @@ final class OverwriteModel: ObservableObject {
         }
     }
 
+    /// Puts the model straight into the "replacement chosen" state.
+    func setReplacement(_ image: ReplacementImage, source: String) {
+        replacement = image
+        replacementPreview = image.thumbnail(maxPixel: 1600).map { UIImage(cgImage: $0) }
+        sourceLabel = source
+        errorMessage = nil
+    }
+
     func discardTemporaryFiles() {
         try? FileManager.default.removeItem(at: workingDirectory)
     }

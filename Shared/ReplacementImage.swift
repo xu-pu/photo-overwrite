@@ -1,4 +1,5 @@
 import CoreGraphics
+import CoreImage
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
@@ -9,8 +10,10 @@ enum ReplacementError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unreadable: return "That file isn't an image this device can read."
-        case .encodeFailed: return "The image couldn't be converted for Photos."
+        case .unreadable:
+            return String(localized: "That file isn't an image this device can read.")
+        case .encodeFailed:
+            return String(localized: "The image couldn't be converted for Photos.")
         }
     }
 }
@@ -19,14 +22,14 @@ enum ReplacementError: LocalizedError {
 struct ReplacementImage {
     /// How the file gets into the location Photos asks for.
     enum WritePlan: Equatable {
-        /// Byte-for-byte copy: keeps quality, metadata and HDR gain maps.
+        /// Byte-for-byte copy: keeps quality, metadata and HDR exactly.
         case copy(UTType)
-        /// Re-encode, because Photos won't take the file's own format here.
-        case transcode(UTType)
+        /// Draw the image upright into a new file of the given format.
+        case render(UTType)
 
         var type: UTType {
             switch self {
-            case .copy(let type), .transcode(let type): return type
+            case .copy(let type), .render(let type): return type
             }
         }
     }
@@ -35,6 +38,9 @@ struct ReplacementImage {
     let type: UTType
     /// Size as displayed, after applying the file's orientation tag.
     let pixelSize: CGSize
+    /// False when the file relies on an orientation tag to display the right
+    /// way up. Photos refuses such files as the result of an edit.
+    let isUpright: Bool
     let byteCount: Int
 
     init(fileURL: URL) throws {
@@ -48,10 +54,11 @@ struct ReplacementImage {
               width > 0, height > 0
         else { throw ReplacementError.unreadable }
 
-        let rawOrientation = (properties[kCGImagePropertyOrientation] as? UInt32) ?? 1
-        let swapsAxes = rawOrientation >= 5 && rawOrientation <= 8
+        let orientation = (properties[kCGImagePropertyOrientation] as? UInt32) ?? 1
+        let swapsAxes = (5...8).contains(orientation)
         self.fileURL = fileURL
         self.type = type
+        self.isUpright = orientation == 1
         self.pixelSize = swapsAxes
             ? CGSize(width: height, height: width)
             : CGSize(width: width, height: height)
@@ -72,36 +79,73 @@ struct ReplacementImage {
     }
 
     /// Picks the gentlest way to hand this file to Photos, given the formats
-    /// Photos accepts for the asset being edited.
+    /// Photos accepts for the photo being edited.
     func plan(supportedTypes: [UTType]) -> WritePlan {
-        if supportedTypes.contains(type) { return .copy(type) }
-        // Formats Photos won't take as-is: keep lossless sources lossless
-        // where possible, otherwise fall back to the universally accepted JPEG.
-        if type == .png || type == .tiff || type == .bmp || type == .gif,
-           supportedTypes.contains(.png), type != .png {
-            return .transcode(.png)
-        }
-        if supportedTypes.contains(.heic), Self.canEncode(.heic) { return .transcode(.heic) }
-        return .transcode(.jpeg)
+        if isUpright, supportedTypes.contains(type) { return .copy(type) }
+        if type == .jpeg { return .render(.jpeg) }
+        if supportedTypes.contains(.heic), Self.canEncode(.heic) { return .render(.heic) }
+        // Photos has always accepted JPEG, whatever else it lists.
+        return .render(.jpeg)
     }
 
     func write(to destination: URL, plan: WritePlan) throws {
+        try? FileManager.default.removeItem(at: destination)
         switch plan {
         case .copy:
-            let manager = FileManager.default
-            if manager.fileExists(atPath: destination.path) {
-                try manager.removeItem(at: destination)
+            try FileManager.default.copyItem(at: fileURL, to: destination)
+        case .render(let target):
+            try render(to: destination, as: target)
+        }
+    }
+
+    // MARK: Rendering
+
+    private static let context = CIContext(options: [.cacheIntermediates: false])
+    private static let quality = 0.95
+
+    /// Core Image renders in tiles, so even a 48-megapixel photo stays within
+    /// an extension's memory limit.
+    private func render(to destination: URL, as target: UTType) throws {
+        guard var image = CIImage(contentsOf: fileURL, options: [.applyOrientationProperty: true])
+        else { throw ReplacementError.unreadable }
+
+        // The pixels are upright now, so the tag that said otherwise must go.
+        var properties = image.properties
+        properties[kCGImagePropertyOrientation as String] = 1
+        if var tiff = properties[kCGImagePropertyTIFFDictionary as String] as? [String: Any] {
+            tiff[kCGImagePropertyTIFFOrientation as String] = 1
+            properties[kCGImagePropertyTIFFDictionary as String] = tiff
+        }
+        image = image.settingProperties(properties)
+
+        var colorSpace = image.colorSpace ?? CGColorSpace(name: CGColorSpace.sRGB)!
+        if colorSpace.model != .rgb { colorSpace = CGColorSpace(name: CGColorSpace.sRGB)! }
+
+        var options: [CIImageRepresentationOption: Any] = [
+            CIImageRepresentationOption(rawValue: kCGImageDestinationLossyCompressionQuality as String): Self.quality,
+        ]
+        if #available(iOS 18.0, *),
+           let gainMap = CIImage(contentsOf: fileURL, options: [
+               .auxiliaryHDRGainMap: true, .applyOrientationProperty: true,
+           ]) {
+            // Carries an HDR photo's extra brightness across the re-render.
+            options[.hdrGainMapImage] = gainMap
+        }
+
+        do {
+            if target == .heic {
+                try Self.context.writeHEIFRepresentation(
+                    of: image, to: destination, format: .RGBA8, colorSpace: colorSpace, options: options)
+            } else {
+                // JPEG has no transparency; show see-through areas as white,
+                // the way Photos itself displays them.
+                let background = CIImage(color: .white).cropped(to: image.extent)
+                try Self.context.writeJPEGRepresentation(
+                    of: image.composited(over: background), to: destination,
+                    colorSpace: colorSpace, options: options)
             }
-            try manager.copyItem(at: fileURL, to: destination)
-        case .transcode(let target):
-            guard let source = CGImageSourceCreateWithURL(fileURL as CFURL, nil),
-                  let output = CGImageDestinationCreateWithURL(
-                      destination as CFURL, target.identifier as CFString, 1, nil)
-            else { throw ReplacementError.encodeFailed }
-            // Carries the source's metadata (including its orientation tag) across.
-            let options: [CFString: Any] = [kCGImageDestinationLossyCompressionQuality: 0.95]
-            CGImageDestinationAddImageFromSource(output, source, 0, options as CFDictionary)
-            guard CGImageDestinationFinalize(output) else { throw ReplacementError.encodeFailed }
+        } catch {
+            throw ReplacementError.encodeFailed
         }
     }
 
