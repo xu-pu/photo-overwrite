@@ -76,9 +76,18 @@ struct InstructionsView: View {
         .safeAreaInset(edge: .bottom) {
             openPhotosButton
                 .padding(.horizontal, 32)
-                .padding(.vertical, 12)
+                .padding(.top, 28)
+                .padding(.bottom, 12)
                 .frame(maxWidth: 520)
                 .frame(maxWidth: .infinity)
+                // Fades out whatever scrolls underneath, which only happens
+                // at large text sizes or on small screens.
+                .background {
+                    LinearGradient(
+                        colors: [Color(.systemBackground).opacity(0), Color(.systemBackground)],
+                        startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.45))
+                        .ignoresSafeArea(edges: .bottom)
+                }
         }
     }
 
