@@ -12,6 +12,8 @@ kept and **Edit → Revert** brings it back.
 4. Check it:
    - touch and hold the preview to see the original;
    - or tap the compare button (next to Done) and drag the line across.
+     The slider is a small UIKit view (`Extension/CompareView.swift`) that only
+     moves frames while dragging, so it stays smooth on large photos.
    The original is stretched to the new image's shape so the two line up.
 5. Tap **Done**. To undo later: open the photo, **Edit**, **Revert**.
 
@@ -44,6 +46,8 @@ Minimum system: iOS / iPadOS 27.
 | `Resources/` | Translations (English, German, Simplified Chinese) and the privacy manifest |
 | `Tests/` | Unit tests for the image handling, and a layout test for the screen |
 | `Tools/make-icon.swift` | Draws the app icon (light, dark, tinted) |
+| `Tools/make-screenshots.swift` | Composes the App Store screenshots from simulator captures |
+| `AppStore/` | Listing text, privacy policy, screenshots |
 
 ## How the overwrite works
 
@@ -61,6 +65,11 @@ Two details in `ReplacementImage`:
   photos straight from a camera. The re-render is high quality (0.95) and
   carries the HDR gain map across. Formats Photos won't take as an edit, such
   as PNG or TIFF, are converted to HEIC the same way.
+
+## Releasing
+
+See [RELEASE.md](RELEASE.md). Store text, screenshots and the privacy policy
+are in `AppStore/`.
 
 ## Things worth knowing
 

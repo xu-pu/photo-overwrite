@@ -1,0 +1,16 @@
+[
+  {"file": "captures/iphone-1-compare.png", "out": "iphone-1.png", "size": [1320, 2868],
+   "title": "See exactly what changes", "subtitle": "Drag the line to compare the original with its replacement."},
+  {"file": "captures/iphone-2-menu.png", "out": "iphone-2.png", "size": [1320, 2868],
+   "title": "Right inside Photos", "subtitle": "Edit › ••• › Extensions › Photo Overwrite"},
+  {"file": "captures/iphone-3-choose.png", "out": "iphone-3.png", "size": [1320, 2868],
+   "title": "Replace any photo", "subtitle": "Pick the new image from your library, Files or the clipboard."},
+  {"file": "captures/iphone-5-revert.png", "out": "iphone-4.png", "size": [1320, 2868],
+   "title": "The original is kept", "subtitle": "Change your mind? Edit › Revert brings it back."},
+  {"file": "captures/ipad-1-compare.png", "out": "ipad-1.png", "size": [2064, 2752], "cropBottom": 70,
+   "title": "See exactly what changes", "subtitle": "Drag the line to compare the original with its replacement."},
+  {"file": "captures/ipad-2-menu.png", "out": "ipad-2.png", "size": [2064, 2752], "cropBottom": 70,
+   "title": "Right inside Photos", "subtitle": "Edit › ••• › Extensions › Photo Overwrite"},
+  {"file": "captures/ipad-3-choose.png", "out": "ipad-3.png", "size": [2064, 2752], "cropBottom": 70,
+   "title": "Replace any photo", "subtitle": "Pick the new image from your library, Files or the clipboard."}
+]
