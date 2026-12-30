@@ -11,6 +11,7 @@
 		13AC7B30B3EEA5FB671E02F9 /* OverwriteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7538E29683619603BFFF17D0 /* OverwriteModel.swift */; };
 		3A027316CD2F19AC141682BF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 741F2FAC98834F82095F1587 /* Assets.xcassets */; };
 		49ED2AA98C5F7457342F5AFD /* OverwriteExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1F4B411C55BCECC8AAF56A5 /* OverwriteExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4BC3D5ABBC9EB3A788595FEB /* CompareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EAD4B9FD96FEC6469F5C0B /* CompareView.swift */; };
 		51C63775B675197484C793E1 /* ReplacementImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */; };
 		5B3F638E646E0D73CF2166DB /* InstructionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FDEA632862E284E74CFAE28 /* InstructionsView.swift */; };
 		60BA6705A459FEA03B538B3F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EF41A62F575B932696DC4542 /* PrivacyInfo.xcprivacy */; };
@@ -19,6 +20,7 @@
 		77B1BBAE423DE308740BEE59 /* ReplacementImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */; };
 		7804C493E209775424E5FFC4 /* OverwriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC30982D355D7E6CC35136C /* OverwriteView.swift */; };
 		83F5B5F6318C17897CF51D59 /* OverwriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC30982D355D7E6CC35136C /* OverwriteView.swift */; };
+		986B4C46BA44E990F556B18D /* CompareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EAD4B9FD96FEC6469F5C0B /* CompareView.swift */; };
 		9C9FA9C85DF087526635E743 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 741F2FAC98834F82095F1587 /* Assets.xcassets */; };
 		A4308A71BA930B02187B697A /* OverwriteViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B68B6BE2B8D211DBCF57D3 /* OverwriteViewTests.swift */; };
 		A7A4F60ACE8CA3501B9F33C1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EF41A62F575B932696DC4542 /* PrivacyInfo.xcprivacy */; };
@@ -61,6 +63,7 @@
 		741F2FAC98834F82095F1587 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7538E29683619603BFFF17D0 /* OverwriteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverwriteModel.swift; sourceTree = "<group>"; };
 		84AB102B57E86BBF524D8182 /* ReplacementImageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplacementImageTests.swift; sourceTree = "<group>"; };
+		85EAD4B9FD96FEC6469F5C0B /* CompareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareView.swift; sourceTree = "<group>"; };
 		90B68B6BE2B8D211DBCF57D3 /* OverwriteViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverwriteViewTests.swift; sourceTree = "<group>"; };
 		A01BC0B5541ED34C2A27D7A5 /* PhotoOverwriteTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhotoOverwriteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C4C1339CAE4B8D1AAF7E670C /* PhotoEditingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditingViewController.swift; sourceTree = "<group>"; };
@@ -124,6 +127,7 @@
 		99A84E117AD374ECE6C77F9F /* Extension */ = {
 			isa = PBXGroup;
 			children = (
+				85EAD4B9FD96FEC6469F5C0B /* CompareView.swift */,
 				04082F659F365B7BE8D35EC9 /* Info.plist */,
 				7538E29683619603BFFF17D0 /* OverwriteModel.swift */,
 				4AC30982D355D7E6CC35136C /* OverwriteView.swift */,
@@ -274,6 +278,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4BC3D5ABBC9EB3A788595FEB /* CompareView.swift in Sources */,
 				F2B6A1EEE06EAC918819B550 /* OverwriteModel.swift in Sources */,
 				7804C493E209775424E5FFC4 /* OverwriteView.swift in Sources */,
 				B0F260A1486CEF9F5EA32EAF /* PhotoEditingViewController.swift in Sources */,
@@ -294,6 +299,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				986B4C46BA44E990F556B18D /* CompareView.swift in Sources */,
 				13AC7B30B3EEA5FB671E02F9 /* OverwriteModel.swift in Sources */,
 				83F5B5F6318C17897CF51D59 /* OverwriteView.swift in Sources */,
 				A4308A71BA930B02187B697A /* OverwriteViewTests.swift in Sources */,

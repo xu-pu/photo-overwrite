@@ -52,7 +52,9 @@ final class PhotoEditingViewController: UIViewController, PHContentEditingContro
 
     func startContentEditing(with contentEditingInput: PHContentEditingInput, placeholderImage: UIImage) {
         input = contentEditingInput
-        model.currentImage = contentEditingInput.displaySizeImage ?? placeholderImage
+        // Decoded now rather than on the first frame it is drawn.
+        let image = contentEditingInput.displaySizeImage ?? placeholderImage
+        model.currentImage = image.preparingForDisplay() ?? image
     }
 
     func finishContentEditing(completionHandler: @escaping (PHContentEditingOutput?) -> Void) {

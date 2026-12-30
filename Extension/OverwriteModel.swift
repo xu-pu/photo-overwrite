@@ -60,7 +60,7 @@ final class OverwriteModel: ObservableObject {
     /// Puts the model straight into the "replacement chosen" state.
     func setReplacement(_ image: ReplacementImage, source: String) {
         replacement = image
-        replacementPreview = image.thumbnail(maxPixel: 1600).map { UIImage(cgImage: $0) }
+        replacementPreview = image.thumbnail(maxPixel: 1600).map { UIImage(cgImage: $0).preparingForDisplay() ?? UIImage(cgImage: $0) }
         sourceLabel = source
         errorMessage = nil
     }
@@ -81,7 +81,9 @@ final class OverwriteModel: ObservableObject {
         let outcome = copied.flatMap { url in
             Result { () throws -> (ReplacementImage, UIImage?) in
                 let image = try ReplacementImage(fileURL: url)
-                let preview = image.thumbnail(maxPixel: 1600).map { UIImage(cgImage: $0) }
+                let preview = image.thumbnail(maxPixel: 1600).map {
+                    UIImage(cgImage: $0).preparingForDisplay() ?? UIImage(cgImage: $0)
+                }
                 return (image, preview)
             }
         }

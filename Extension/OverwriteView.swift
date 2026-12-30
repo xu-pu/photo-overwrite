@@ -8,7 +8,6 @@ struct OverwriteView: View {
     @State var isComparing = false
     /// Lets tests show the held state without a finger.
     var isPeeking = false
-    @State private var split: CGFloat = 0.5
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     /// On an iPhone held sideways Photos lays its bar out differently, with
@@ -60,7 +59,6 @@ struct OverwriteView: View {
         Button {
             withAnimation(.snappy(duration: 0.25)) {
                 isComparing.toggle()
-                split = 0.5
             }
         } label: {
             Image(systemName: "square.split.2x1")
@@ -86,7 +84,7 @@ struct OverwriteView: View {
             if let after = model.replacementPreview {
                 PreviewCanvas(
                     before: model.currentImage, after: after,
-                    isComparing: isComparing, split: $split, isPeeking: isPeeking)
+                    isComparing: isComparing, isPeeking: isPeeking)
             } else if let current = model.currentImage {
                 // Nothing chosen yet: the photo, greyed out, asking for its replacement.
                 Image(uiImage: current)
@@ -149,7 +147,6 @@ private struct PreviewCanvas: View {
     let before: UIImage?
     let after: UIImage
     let isComparing: Bool
-    @Binding var split: CGFloat
     /// Lets tests show the held state without a finger.
     var isPeeking = false
     @GestureState private var isHeld = false
@@ -162,72 +159,33 @@ private struct PreviewCanvas: View {
             .scaledToFit()
             .overlay {
                 if let before {
-                    GeometryReader { proxy in
-                        let size = proxy.size
-                        let x = size.width * split
-                        ZStack {
-                            if isComparing {
-                                stretched(before, to: size)
-                                    .mask(alignment: .leading) {
-                                        Rectangle().frame(width: max(x, 0))
-                                    }
-                                divider(height: size.height)
-                                    .position(x: x, y: size.height / 2)
-                            } else if showsOriginal {
-                                stretched(before, to: size)
+                    if isComparing {
+                        // A new slider each time comparing is switched on,
+                        // so the line always starts in the middle.
+                        CompareCanvas(before: before, after: after)
+                    } else {
+                        Color.clear
+                            .overlay {
+                                if showsOriginal {
+                                    Image(uiImage: before).resizable()
+                                }
                             }
-                        }
-                        .frame(width: size.width, height: size.height)
-                        .contentShape(Rectangle())
-                        .gesture(touch(width: size.width))
+                            .contentShape(Rectangle())
+                            .gesture(hold)
+                            .accessibilityElement()
+                            .accessibilityLabel("Replacement image")
                     }
                 }
             }
             .overlay(alignment: .top) {
                 if showsOriginal { OriginalBadge() }
             }
-            .accessibilityElement()
-            .accessibilityLabel(isComparing ? "Comparison with the original" : "Replacement image")
-            .accessibilityValue(isComparing ? Text("\(Int((split * 100).rounded())) percent original") : Text(verbatim: ""))
-            .accessibilityAdjustableAction { direction in
-                guard isComparing else { return }
-                switch direction {
-                case .increment: split = min(split + 0.1, 1)
-                case .decrement: split = max(split - 0.1, 0)
-                @unknown default: break
-                }
-            }
     }
 
-    private func stretched(_ image: UIImage, to size: CGSize) -> some View {
-        Image(uiImage: image)
-            .resizable()
-            .frame(width: size.width, height: size.height)
-    }
-
-    private func divider(height: CGFloat) -> some View {
-        Rectangle()
-            .fill(.white)
-            .frame(width: 2, height: height)
-            .overlay {
-                Image(systemName: "chevron.left.chevron.right")
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(.black)
-                    .frame(width: 32, height: 32)
-                    .background(.white, in: Circle())
-            }
-            .shadow(color: .black.opacity(0.35), radius: 2)
-    }
-
-    /// One gesture for both modes: it moves the line when comparing, and
-    /// otherwise shows the original for as long as the finger stays down.
-    private func touch(width: CGFloat) -> some Gesture {
+    /// Shows the original for as long as the finger stays down.
+    private var hold: some Gesture {
         DragGesture(minimumDistance: 0)
             .updating($isHeld) { _, held, _ in held = true }
-            .onChanged { value in
-                guard isComparing, width > 0 else { return }
-                split = min(max(value.location.x / width, 0), 1)
-            }
     }
 }
 

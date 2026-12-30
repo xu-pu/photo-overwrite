@@ -55,3 +55,38 @@ final class OverwriteViewTests: XCTestCase {
         }
     }
 }
+
+@MainActor
+final class CompareViewTests: XCTestCase {
+    /// A drag must cost only frame changes: measure 600 line moves.
+    func testDragIsCheap() {
+        let size = CGSize(width: 402, height: 600)
+        let before = UIGraphicsImageRenderer(size: CGSize(width: 1200, height: 1800)).image { context in
+            UIColor.systemTeal.setFill(); context.fill(CGRect(x: 0, y: 0, width: 1200, height: 1800))
+        }
+        let view = CompareView(before: before, after: before)
+        view.frame = CGRect(origin: .zero, size: size)
+        view.layoutIfNeeded()
+        measure {
+            for step in 0..<600 {
+                view.accessibilityIncrement()
+                if step % 10 == 0 { view.accessibilityDecrement() }
+                view.layoutIfNeeded()
+            }
+        }
+        XCTAssertEqual(view.split, 1, accuracy: 0.001)
+    }
+
+    func testNudgingClampsAndReports() {
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 10, height: 10)).image { _ in }
+        let view = CompareView(before: image, after: image)
+        view.frame = CGRect(x: 0, y: 0, width: 200, height: 100)
+        view.layoutIfNeeded()
+        XCTAssertEqual(view.accessibilityValue, "50 percent original")
+        for _ in 0..<8 { view.accessibilityIncrement() }
+        XCTAssertEqual(view.split, 1, accuracy: 0.001)
+        XCTAssertEqual(view.accessibilityValue, "100 percent original")
+        for _ in 0..<15 { view.accessibilityDecrement() }
+        XCTAssertEqual(view.split, 0, accuracy: 0.001)
+    }
+}
