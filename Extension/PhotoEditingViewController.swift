@@ -41,10 +41,7 @@ final class PhotoEditingViewController: UIViewController, PHContentEditingContro
         // tighter fixed inset in the wide iPad bar.
         let inset: CGFloat = traitCollection.horizontalSizeClass == .regular
             ? 10 : systemMinimumLayoutMargins.trailing
-        if model.barButtonInset != inset {
-            model.barButtonInset = inset
-            log.debug("Bar inset \(inset), margins \(self.systemMinimumLayoutMargins.trailing), safe area \(String(describing: self.view.safeAreaInsets), privacy: .public), width \(self.view.bounds.width)")
-        }
+        if model.barButtonInset != inset { model.barButtonInset = inset }
     }
 
     // MARK: PHContentEditingController

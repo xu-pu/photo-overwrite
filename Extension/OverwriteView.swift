@@ -9,6 +9,12 @@ struct OverwriteView: View {
     /// Lets tests show the held state without a finger.
     var isPeeking = false
     @State private var split: CGFloat = 0.5
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    /// On an iPhone held sideways Photos lays its bar out differently, with
+    /// insets this view can't see, so the compare button moves down beside
+    /// the sources instead of guessing.
+    private var compareSitsInPhotosBar: Bool { verticalSizeClass != .compact }
 
     private var canCompare: Bool {
         model.currentImage != nil && model.replacementPreview != nil
@@ -25,6 +31,10 @@ struct OverwriteView: View {
                 .padding(.bottom, 16)
 
             SourceBar(model: model)
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .trailing) {
+                    if !compareSitsInPhotosBar { compareButton }
+                }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 12)
         }
@@ -33,9 +43,11 @@ struct OverwriteView: View {
         .overlay(alignment: .topTrailing) {
             // Photos' Cancel / Done bar floats above this view and lets
             // touches through, so the button can sit in it, just left of Done.
-            compareButton
-                .padding(.trailing, model.barButtonInset + 44 + 12)
-                .offset(y: -(32 + 22))
+            if compareSitsInPhotosBar {
+                compareButton
+                    .padding(.trailing, model.barButtonInset + 44 + 12)
+                    .offset(y: -(32 + 22))
+            }
         }
         .onChange(of: canCompare) { _, available in
             if !available { isComparing = false }
@@ -89,9 +101,10 @@ struct OverwriteView: View {
                                 Text("Choose an image to replace this photo")
                                     .font(.headline)
                                     .multilineTextAlignment(.center)
+                                    .minimumScaleFactor(0.6)
                             }
                             .foregroundStyle(.white)
-                            .padding(24)
+                            .padding(12)
                         }
                     }
                     .accessibilityElement(children: .combine)
@@ -237,6 +250,7 @@ private struct OriginalBadge: View {
 /// manner of the tool bar at the bottom of Photos' editor.
 private struct SourceBar: View {
     @ObservedObject var model: OverwriteModel
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         // Full labels where they fit; icons alone on narrow widths such as
@@ -270,6 +284,9 @@ private struct SourceBar: View {
             guard let provider = providers.first else { return }
             model.load(from: provider, source: "paste")
         }
+        // The control fixes its colours when created, so make a new one
+        // when the appearance switches between light and dark.
+        .id(colorScheme)
         .fixedSize()
         .padding(.horizontal, 4)
     }
@@ -343,18 +360,18 @@ private struct PasteControl: UIViewRepresentable {
 // MARK: - Styling
 
 extension Color {
-    /// The backdrop of Photos' editor: near-white in light mode, black in dark.
     static let editorBackground = Color(uiColor: .editorBackground)
 }
 
 extension UIColor {
-    static let editorBackground = UIColor { traits in
-        traits.userInterfaceStyle == .dark ? .black : UIColor(white: 0.957, alpha: 1)
-    }
+    /// What Photos shows around an extension: plain white, or black in dark
+    /// mode. Matching it keeps the edges seamless where Photos insets the
+    /// extension, as it does on an iPhone held sideways.
+    static let editorBackground = UIColor.systemBackground
 
-    /// The settled colour of the glass bar over the editor backdrop.
+    /// The settled colour of the glass bar over that backdrop.
     static let barFill = UIColor { traits in
-        UIColor(white: traits.userInterfaceStyle == .dark ? 0.125 : 0.975, alpha: 1)
+        UIColor(white: traits.userInterfaceStyle == .dark ? 0.125 : 0.985, alpha: 1)
     }
 }
 
