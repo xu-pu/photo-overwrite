@@ -1,0 +1,527 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		49ED2AA98C5F7457342F5AFD /* OverwriteExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1F4B411C55BCECC8AAF56A5 /* OverwriteExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		51C63775B675197484C793E1 /* ReplacementImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */; };
+		5B3F638E646E0D73CF2166DB /* InstructionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FDEA632862E284E74CFAE28 /* InstructionsView.swift */; };
+		77B1BBAE423DE308740BEE59 /* ReplacementImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */; };
+		7804C493E209775424E5FFC4 /* OverwriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC30982D355D7E6CC35136C /* OverwriteView.swift */; };
+		812D01664E7EBDCFD1CC698F /* PlaceholderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7E25AAF84CC5477FCBE905 /* PlaceholderTests.swift */; };
+		B0F260A1486CEF9F5EA32EAF /* PhotoEditingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C1339CAE4B8D1AAF7E670C /* PhotoEditingViewController.swift */; };
+		F2B6A1EEE06EAC918819B550 /* OverwriteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7538E29683619603BFFF17D0 /* OverwriteModel.swift */; };
+		FADF45FAFC35520BF7C05AD8 /* PhotoOverwriteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DF647D1ACF587D301DFB53 /* PhotoOverwriteApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BD4311F55E42D2DF551A2DFF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 50DDF54D45B84B8D481F4217 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C87BD7521E8FB26E921241F;
+			remoteInfo = OverwriteExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D5C9C21E4AB2E85AB6393B70 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				49ED2AA98C5F7457342F5AFD /* OverwriteExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00629A77624AC17CAB7832BA /* PhotoOverwrite.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PhotoOverwrite.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		04082F659F365B7BE8D35EC9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0FDEA632862E284E74CFAE28 /* InstructionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstructionsView.swift; sourceTree = "<group>"; };
+		4AC30982D355D7E6CC35136C /* OverwriteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverwriteView.swift; sourceTree = "<group>"; };
+		646D2B13E60CF649B1E05A47 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7538E29683619603BFFF17D0 /* OverwriteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverwriteModel.swift; sourceTree = "<group>"; };
+		9F7E25AAF84CC5477FCBE905 /* PlaceholderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderTests.swift; sourceTree = "<group>"; };
+		A01BC0B5541ED34C2A27D7A5 /* PhotoOverwriteTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhotoOverwriteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C4C1339CAE4B8D1AAF7E670C /* PhotoEditingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditingViewController.swift; sourceTree = "<group>"; };
+		E1DF647D1ACF587D301DFB53 /* PhotoOverwriteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoOverwriteApp.swift; sourceTree = "<group>"; };
+		E1F4B411C55BCECC8AAF56A5 /* OverwriteExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OverwriteExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplacementImage.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		25F2E58F876E8A44015D7B19 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				646D2B13E60CF649B1E05A47 /* Info.plist */,
+				0FDEA632862E284E74CFAE28 /* InstructionsView.swift */,
+				E1DF647D1ACF587D301DFB53 /* PhotoOverwriteApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		2837CD2D13C142B2C2FAB333 = {
+			isa = PBXGroup;
+			children = (
+				25F2E58F876E8A44015D7B19 /* App */,
+				99A84E117AD374ECE6C77F9F /* Extension */,
+				66CAB48BFB34316A40DFDD0D /* Shared */,
+				86B25258534975BDE5F33558 /* Tests */,
+				FA8A0365C8FB0D4D5D12F678 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		66CAB48BFB34316A40DFDD0D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		86B25258534975BDE5F33558 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				9F7E25AAF84CC5477FCBE905 /* PlaceholderTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		99A84E117AD374ECE6C77F9F /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				04082F659F365B7BE8D35EC9 /* Info.plist */,
+				7538E29683619603BFFF17D0 /* OverwriteModel.swift */,
+				4AC30982D355D7E6CC35136C /* OverwriteView.swift */,
+				C4C1339CAE4B8D1AAF7E670C /* PhotoEditingViewController.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		FA8A0365C8FB0D4D5D12F678 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E1F4B411C55BCECC8AAF56A5 /* OverwriteExtension.appex */,
+				00629A77624AC17CAB7832BA /* PhotoOverwrite.app */,
+				A01BC0B5541ED34C2A27D7A5 /* PhotoOverwriteTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4C87BD7521E8FB26E921241F /* OverwriteExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DB1032014E2A9FECEFD8CB30 /* Build configuration list for PBXNativeTarget "OverwriteExtension" */;
+			buildPhases = (
+				0E95F61E1CDEF020E7C2F688 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OverwriteExtension;
+			packageProductDependencies = (
+			);
+			productName = OverwriteExtension;
+			productReference = E1F4B411C55BCECC8AAF56A5 /* OverwriteExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5EE8821C166F373640BA60E1 /* PhotoOverwrite */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 118F2A346785BDD682C16C2B /* Build configuration list for PBXNativeTarget "PhotoOverwrite" */;
+			buildPhases = (
+				34F4E6DC3BBE0144533E66C3 /* Sources */,
+				D5C9C21E4AB2E85AB6393B70 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1F0E5C1BD5663D3C5E7DE260 /* PBXTargetDependency */,
+			);
+			name = PhotoOverwrite;
+			packageProductDependencies = (
+			);
+			productName = PhotoOverwrite;
+			productReference = 00629A77624AC17CAB7832BA /* PhotoOverwrite.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C927648EF13FD8942306883F /* PhotoOverwriteTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 973B191171951F54FAA3DA8E /* Build configuration list for PBXNativeTarget "PhotoOverwriteTests" */;
+			buildPhases = (
+				84AE7144B598C656DE9897C3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhotoOverwriteTests;
+			packageProductDependencies = (
+			);
+			productName = PhotoOverwriteTests;
+			productReference = A01BC0B5541ED34C2A27D7A5 /* PhotoOverwriteTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		50DDF54D45B84B8D481F4217 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4C87BD7521E8FB26E921241F = {
+						DevelopmentTeam = 9784L2PMW3;
+						ProvisioningStyle = Automatic;
+					};
+					5EE8821C166F373640BA60E1 = {
+						DevelopmentTeam = 9784L2PMW3;
+						ProvisioningStyle = Automatic;
+					};
+					C927648EF13FD8942306883F = {
+						DevelopmentTeam = 9784L2PMW3;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 1CFFAF18F651F1FBF80F216C /* Build configuration list for PBXProject "PhotoOverwrite" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2837CD2D13C142B2C2FAB333;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FA8A0365C8FB0D4D5D12F678 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5EE8821C166F373640BA60E1 /* PhotoOverwrite */,
+				4C87BD7521E8FB26E921241F /* OverwriteExtension */,
+				C927648EF13FD8942306883F /* PhotoOverwriteTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0E95F61E1CDEF020E7C2F688 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2B6A1EEE06EAC918819B550 /* OverwriteModel.swift in Sources */,
+				7804C493E209775424E5FFC4 /* OverwriteView.swift in Sources */,
+				B0F260A1486CEF9F5EA32EAF /* PhotoEditingViewController.swift in Sources */,
+				51C63775B675197484C793E1 /* ReplacementImage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		34F4E6DC3BBE0144533E66C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B3F638E646E0D73CF2166DB /* InstructionsView.swift in Sources */,
+				FADF45FAFC35520BF7C05AD8 /* PhotoOverwriteApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		84AE7144B598C656DE9897C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				812D01664E7EBDCFD1CC698F /* PlaceholderTests.swift in Sources */,
+				77B1BBAE423DE308740BEE59 /* ReplacementImage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1F0E5C1BD5663D3C5E7DE260 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4C87BD7521E8FB26E921241F /* OverwriteExtension */;
+			targetProxy = BD4311F55E42D2DF551A2DFF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0518B7F0FCD78E7C32BBCC93 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 9784L2PMW3;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		39FEE79FDEF1D13AA8B16061 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.puxu.photooverwrite.extension;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9505A4BDFB3EA1B2414D5273 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.puxu.photooverwrite;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A2D7846515B3268C599A46CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.puxu.photooverwrite.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C236B0A266ECCBAE1EE404F5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.puxu.photooverwrite;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F1A3E77F75B5137A86BC30D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 9784L2PMW3;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F263DB5C1C3115CCC198AF56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.puxu.photooverwrite.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F590A4A8ED18ECC87A2E20D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = de.puxu.photooverwrite.extension;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		118F2A346785BDD682C16C2B /* Build configuration list for PBXNativeTarget "PhotoOverwrite" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C236B0A266ECCBAE1EE404F5 /* Debug */,
+				9505A4BDFB3EA1B2414D5273 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1CFFAF18F651F1FBF80F216C /* Build configuration list for PBXProject "PhotoOverwrite" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1A3E77F75B5137A86BC30D4 /* Debug */,
+				0518B7F0FCD78E7C32BBCC93 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		973B191171951F54FAA3DA8E /* Build configuration list for PBXNativeTarget "PhotoOverwriteTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F263DB5C1C3115CCC198AF56 /* Debug */,
+				A2D7846515B3268C599A46CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DB1032014E2A9FECEFD8CB30 /* Build configuration list for PBXNativeTarget "OverwriteExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39FEE79FDEF1D13AA8B16061 /* Debug */,
+				F590A4A8ED18ECC87A2E20D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 50DDF54D45B84B8D481F4217 /* Project object */;
+}
