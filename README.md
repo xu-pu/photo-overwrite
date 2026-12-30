@@ -36,6 +36,22 @@ xcodebuild test -project PhotoOverwrite.xcodeproj -scheme PhotoOverwrite -destin
 
 Minimum system: iOS / iPadOS 27.
 
+### On your own iPhone or iPad (free Apple account)
+
+1. Plug the device in (or pair it over Wi-Fi), unlock it and tap **Trust**.
+2. On the device: **Settings → Privacy & Security → Developer Mode** on, then
+   restart and confirm. (The switch only appears once the device has been
+   connected to Xcode.)
+3. In Xcode, open `PhotoOverwrite.xcodeproj`, pick the **PhotoOverwrite**
+   scheme and your device at the top, and press **Run** (⌘R).
+4. The first launch is refused as an untrusted developer. On the device:
+   **Settings → General → VPN & Device Management**, tap your Apple ID, then
+   **Trust**. Run again.
+5. Use it from Photos as described above. The app only shows instructions.
+
+With a free account the install expires after 7 days; press Run again to
+renew it.
+
 ## Layout
 
 | Path | What it holds |

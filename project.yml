@@ -88,6 +88,7 @@ schemes:
         PhotoOverwriteTests: [test]
     run:
       config: Debug
+      executable: PhotoOverwrite
     test:
       config: Debug
       targets:
