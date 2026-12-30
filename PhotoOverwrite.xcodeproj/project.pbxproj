@@ -7,11 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0817D89E85802BDF90CD7259 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = ED2EA16A3F777BD82E8C2955 /* Localizable.xcstrings */; };
 		13AC7B30B3EEA5FB671E02F9 /* OverwriteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7538E29683619603BFFF17D0 /* OverwriteModel.swift */; };
 		3A027316CD2F19AC141682BF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 741F2FAC98834F82095F1587 /* Assets.xcassets */; };
 		49ED2AA98C5F7457342F5AFD /* OverwriteExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1F4B411C55BCECC8AAF56A5 /* OverwriteExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		51C63775B675197484C793E1 /* ReplacementImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */; };
 		5B3F638E646E0D73CF2166DB /* InstructionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FDEA632862E284E74CFAE28 /* InstructionsView.swift */; };
+		60BA6705A459FEA03B538B3F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EF41A62F575B932696DC4542 /* PrivacyInfo.xcprivacy */; };
 		6DF7009EFDDBCA64DAE4E89A /* PhotoEditingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C1339CAE4B8D1AAF7E670C /* PhotoEditingViewController.swift */; };
 		6EB7F59C1DC9D9B49AA35E2D /* ReplacementImageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AB102B57E86BBF524D8182 /* ReplacementImageTests.swift */; };
 		77B1BBAE423DE308740BEE59 /* ReplacementImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */; };
@@ -19,7 +21,9 @@
 		83F5B5F6318C17897CF51D59 /* OverwriteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AC30982D355D7E6CC35136C /* OverwriteView.swift */; };
 		9C9FA9C85DF087526635E743 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 741F2FAC98834F82095F1587 /* Assets.xcassets */; };
 		A4308A71BA930B02187B697A /* OverwriteViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B68B6BE2B8D211DBCF57D3 /* OverwriteViewTests.swift */; };
+		A7A4F60ACE8CA3501B9F33C1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EF41A62F575B932696DC4542 /* PrivacyInfo.xcprivacy */; };
 		B0F260A1486CEF9F5EA32EAF /* PhotoEditingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C1339CAE4B8D1AAF7E670C /* PhotoEditingViewController.swift */; };
+		C5B4FD444FA1E49A30D4DDC7 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = ED2EA16A3F777BD82E8C2955 /* Localizable.xcstrings */; };
 		F2B6A1EEE06EAC918819B550 /* OverwriteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7538E29683619603BFFF17D0 /* OverwriteModel.swift */; };
 		FADF45FAFC35520BF7C05AD8 /* PhotoOverwriteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DF647D1ACF587D301DFB53 /* PhotoOverwriteApp.swift */; };
 /* End PBXBuildFile section */
@@ -62,7 +66,9 @@
 		C4C1339CAE4B8D1AAF7E670C /* PhotoEditingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoEditingViewController.swift; sourceTree = "<group>"; };
 		E1DF647D1ACF587D301DFB53 /* PhotoOverwriteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoOverwriteApp.swift; sourceTree = "<group>"; };
 		E1F4B411C55BCECC8AAF56A5 /* OverwriteExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OverwriteExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED2EA16A3F777BD82E8C2955 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		EEB650DEE08BF4E472D1B506 /* ReplacementImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplacementImage.swift; sourceTree = "<group>"; };
+		EF41A62F575B932696DC4542 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -82,10 +88,20 @@
 			children = (
 				25F2E58F876E8A44015D7B19 /* App */,
 				99A84E117AD374ECE6C77F9F /* Extension */,
+				662BE29CF70F3C09E3E3C36F /* Resources */,
 				66CAB48BFB34316A40DFDD0D /* Shared */,
 				86B25258534975BDE5F33558 /* Tests */,
 				FA8A0365C8FB0D4D5D12F678 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		662BE29CF70F3C09E3E3C36F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				ED2EA16A3F777BD82E8C2955 /* Localizable.xcstrings */,
+				EF41A62F575B932696DC4542 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		66CAB48BFB34316A40DFDD0D /* Shared */ = {
@@ -212,7 +228,9 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				de,
 				en,
+				"zh-Hans",
 			);
 			mainGroup = 2837CD2D13C142B2C2FAB333;
 			minimizedProjectReferenceProxies = 1;
@@ -234,6 +252,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				9C9FA9C85DF087526635E743 /* Assets.xcassets in Resources */,
+				C5B4FD444FA1E49A30D4DDC7 /* Localizable.xcstrings in Resources */,
+				A7A4F60ACE8CA3501B9F33C1 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -242,6 +262,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				3A027316CD2F19AC141682BF /* Assets.xcassets in Resources */,
+				0817D89E85802BDF90CD7259 /* Localizable.xcstrings in Resources */,
+				60BA6705A459FEA03B538B3F /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -341,7 +363,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -474,7 +496,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;

@@ -41,7 +41,6 @@ struct ReplacementImage {
     /// False when the file relies on an orientation tag to display the right
     /// way up. Photos refuses such files as the result of an edit.
     let isUpright: Bool
-    let byteCount: Int
 
     init(fileURL: URL) throws {
         guard let source = CGImageSourceCreateWithURL(fileURL as CFURL, nil),
@@ -62,8 +61,6 @@ struct ReplacementImage {
         self.pixelSize = swapsAxes
             ? CGSize(width: height, height: width)
             : CGSize(width: width, height: height)
-        let values = try? fileURL.resourceValues(forKeys: [.fileSizeKey])
-        self.byteCount = values?.fileSize ?? 0
     }
 
     /// A downsampled, upright preview. Never decodes the full image, which

@@ -2,8 +2,9 @@ name: PhotoOverwrite
 options:
   bundleIdPrefix: de.puxu
   deploymentTarget:
-    iOS: "26.0"
+    iOS: "27.0"
   createIntermediateGroups: true
+  developmentLanguage: en
 settings:
   base:
     DEVELOPMENT_TEAM: 9784L2PMW3
@@ -19,6 +20,7 @@ targets:
     platform: iOS
     sources:
       - App
+      - Resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.puxu.photooverwrite
@@ -49,6 +51,7 @@ targets:
       - Extension
       - Shared
       - path: App/Assets.xcassets
+      - Resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.puxu.photooverwrite.extension

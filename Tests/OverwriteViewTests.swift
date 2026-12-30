@@ -6,6 +6,9 @@ import XCTest
 /// (which freezes the extension) shows up here as a test that never returns.
 @MainActor
 final class OverwriteViewTests: XCTestCase {
+    // Marked deprecated only to quiet the warning for the scene-less window
+    // below: a unit test has no window scene to attach one to.
+    @available(iOS, deprecated: 26.0)
     func testLayoutSettlesInEveryState() throws {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("view-tests-\(UUID().uuidString)", isDirectory: true)

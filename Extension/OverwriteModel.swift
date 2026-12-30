@@ -10,6 +10,8 @@ final class OverwriteModel: ObservableObject {
     @Published private(set) var replacementPreview: UIImage?
     @Published private(set) var isLoading = false
     @Published var errorMessage: String?
+    /// Distance from the screen edge to Photos' Done button in its top bar.
+    @Published var barButtonInset: CGFloat = 16
     private(set) var sourceLabel = ""
 
     var onChooseFromLibrary: () -> Void = {}
@@ -28,8 +30,8 @@ final class OverwriteModel: ObservableObject {
         let imageIdentifier = identifiers.first { UTType($0)?.conforms(to: .image) == true }
         guard let imageIdentifier else {
             errorMessage = source == "paste"
-                ? "There's no image on the clipboard."
-                : "That item isn't an image."
+                ? String(localized: "There's no image on the clipboard.")
+                : String(localized: "That item isn't an image.")
             return
         }
         isLoading = true
@@ -87,13 +89,17 @@ final class OverwriteModel: ObservableObject {
             self.isLoading = false
             switch outcome {
             case .success(let (image, preview)):
+                // Only the latest choice is needed; drop the one it replaces.
+                if let previous = self.replacement?.fileURL {
+                    try? FileManager.default.removeItem(at: previous)
+                }
                 self.replacement = image
                 self.replacementPreview = preview
                 self.sourceLabel = source
             case .failure(let error):
                 log.error("Load failed: \(error.localizedDescription, privacy: .public)")
                 self.errorMessage = (error as? ReplacementError)?.errorDescription
-                    ?? "That image couldn't be loaded."
+                    ?? String(localized: "That image couldn't be loaded.")
             }
         }
     }

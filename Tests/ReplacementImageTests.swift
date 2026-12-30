@@ -23,7 +23,6 @@ final class ReplacementImageTests: XCTestCase {
         XCTAssertEqual(image.type, .jpeg)
         XCTAssertEqual(image.pixelSize, CGSize(width: 300, height: 200))
         XCTAssertTrue(image.isUpright)
-        XCTAssertGreaterThan(image.byteCount, 0)
     }
 
     func testRotatedFileReportsDisplayedSize() throws {

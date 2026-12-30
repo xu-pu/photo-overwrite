@@ -34,7 +34,7 @@ struct OverwriteView: View {
             // Photos' Cancel / Done bar floats above this view and lets
             // touches through, so the button can sit in it, just left of Done.
             compareButton
-                .padding(.trailing, 16 + 44 + 12)
+                .padding(.trailing, model.barButtonInset + 44 + 12)
                 .offset(y: -(32 + 22))
         }
         .onChange(of: canCompare) { _, available in
@@ -175,7 +175,7 @@ private struct PreviewCanvas: View {
             }
             .accessibilityElement()
             .accessibilityLabel(isComparing ? "Comparison with the original" : "Replacement image")
-            .accessibilityValue(isComparing ? "\(Int((split * 100).rounded())) percent original" : "")
+            .accessibilityValue(isComparing ? Text("\(Int((split * 100).rounded())) percent original") : Text(verbatim: ""))
             .accessibilityAdjustableAction { direction in
                 guard isComparing else { return }
                 switch direction {
@@ -252,16 +252,26 @@ private struct SourceBar: View {
         HStack(spacing: 0) {
             item("Library", symbol: "photo.on.rectangle", compact: compact, action: model.onChooseFromLibrary)
             item("Files", symbol: "folder", compact: compact, action: model.onChooseFromFiles)
-            PasteControl(compact: compact) { providers in
-                guard let provider = providers.first else { return }
-                model.load(from: provider, source: "paste")
-            }
-            .fixedSize()
-            .frame(minHeight: 44)
+            pasteButton(compact: compact)
         }
         .padding(.horizontal, 6)
         .padding(.vertical, 4)
-        .floatingGlass(in: Capsule())
+        // The glass sits behind the row rather than around it: iOS refuses a
+        // paste from a paste control that is drawn inside an effect layer.
+        .background {
+            Color.clear.glassEffect(.regular, in: Capsule())
+        }
+    }
+
+    /// The system paste control: it reads the clipboard without the "Allow
+    /// Paste" prompt, and disables itself when the clipboard holds no image.
+    private func pasteButton(compact: Bool) -> some View {
+        PasteControl(compact: compact) { providers in
+            guard let provider = providers.first else { return }
+            model.load(from: provider, source: "paste")
+        }
+        .fixedSize()
+        .padding(.horizontal, 4)
     }
 
     private func item(
@@ -287,8 +297,9 @@ private struct SourceBar: View {
     }
 }
 
-/// The system paste control: it reads the clipboard without the "Allow
-/// Paste" prompt, and disables itself when the clipboard holds no image.
+/// UIKit's paste control, coloured to sit in the bar like its neighbours.
+/// The system draws it and insists on an opaque background, so that is
+/// matched to the bar's glass rather than left clear.
 private struct PasteControl: UIViewRepresentable {
     let compact: Bool
     let onPaste: ([NSItemProvider]) -> Void
@@ -299,14 +310,10 @@ private struct PasteControl: UIViewRepresentable {
         let configuration = UIPasteControl.Configuration()
         configuration.displayMode = compact ? .iconOnly : .iconAndLabel
         configuration.cornerStyle = .capsule
-        // The control insists on an opaque background, so match the bar's glass.
-        configuration.baseBackgroundColor = UIColor { traits in
-            UIColor(white: traits.userInterfaceStyle == .dark ? 0.11 : 0.975, alpha: 1)
-        }
+        configuration.baseBackgroundColor = .barFill
         configuration.baseForegroundColor = .label
         let control = UIPasteControl(configuration: configuration)
         control.target = context.coordinator
-        control.setContentHuggingPriority(.required, for: .horizontal)
         return control
     }
 
@@ -343,6 +350,11 @@ extension Color {
 extension UIColor {
     static let editorBackground = UIColor { traits in
         traits.userInterfaceStyle == .dark ? .black : UIColor(white: 0.957, alpha: 1)
+    }
+
+    /// The settled colour of the glass bar over the editor backdrop.
+    static let barFill = UIColor { traits in
+        UIColor(white: traits.userInterfaceStyle == .dark ? 0.125 : 0.975, alpha: 1)
     }
 }
 

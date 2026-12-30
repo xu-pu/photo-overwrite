@@ -35,6 +35,18 @@ final class PhotoEditingViewController: UIViewController, PHContentEditingContro
         host.didMove(toParent: self)
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        // Where Photos puts its Done button: the system margin on iPhone, a
+        // tighter fixed inset in the wide iPad bar.
+        let inset: CGFloat = traitCollection.horizontalSizeClass == .regular
+            ? 10 : systemMinimumLayoutMargins.trailing
+        if model.barButtonInset != inset {
+            model.barButtonInset = inset
+            log.debug("Bar inset \(inset), margins \(self.systemMinimumLayoutMargins.trailing), safe area \(String(describing: self.view.safeAreaInsets), privacy: .public), width \(self.view.bounds.width)")
+        }
+    }
+
     // MARK: PHContentEditingController
 
     /// Always false: an earlier overwrite has nothing to resume, so Photos
@@ -72,6 +84,7 @@ final class PhotoEditingViewController: UIViewController, PHContentEditingContro
                 output.adjustmentData = try Self.adjustmentData(for: replacement, source: source)
                 log.info("Wrote replacement, plan \(String(describing: plan), privacy: .public), supported \(supported.map(\.identifier).joined(separator: ","), privacy: .public)")
                 completionHandler(output)
+                self.model.discardTemporaryFiles()
             } catch {
                 log.error("Overwrite failed: \(error.localizedDescription, privacy: .public)")
                 completionHandler(nil)
